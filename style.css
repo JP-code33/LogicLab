@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
 :root {
     --background: #eeeadd;
@@ -9,7 +9,8 @@
     --muted: #8e8b7e;
     --teal: #13b9a5;
     --tealDark: #078e80;
-    -shadow: #171a18;
+    --shadow: #171a18;
+    --border: #282b29;
 }
 
 *{
@@ -88,4 +89,291 @@ body {
     border-radius: 2px;
     padding: 18px 13px;
     min-height: 480px;
+}
+
+.toolbox h2, .propertiesPanel h2 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+} 
+
+.toolbox .sectionDescription {
+    color: #777f7b;
+}
+
+.componentGroup {
+    border-top: 1px solid #303535;
+    padding: 16px 0 8px;
+}
+
+.componentGroup h3 {
+    color: #929991;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.componentButton {
+    width: 100%;
+    padding: 10px 9px;
+    margin-bottom: 5px;
+    background: transparent;
+    color: #d1d3ca;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 10px;
+    transition: 0.15s ease;
+}
+
+.componentButton:hover {
+    background: var(--sidebarHover);
+    border-color: #3d514d;
+    color: var(--teal);
+}
+
+.toolbox .helpText {
+    color: #8b918b;
+}
+
+.editorSection {
+    min-width: 0;
+}
+
+.editorHeader {
+    min-height: 75px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px 9px 0 0;
+    box-shadow: 3px 4px 0 var(--shadow);
+}
+
+.editorSection h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.editorHeader p{
+    color: var(--muted);
+    font-size: 10px;
+    margin: 6px 0 0;
+}
+
+button {
+    font-family: inherit;
+}
+
+.primaryButton, .secondaryButton {
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: 0.15s ease;
+}
+
+.primaryButton {
+    background: var(--teal);
+    color: #102522;
+    border: 1px solid #087e72;
+    box-sizing: 1px 3px 0 var(--shadow);
+}
+
+.primaryButton:hover {
+    background: #42d0bc;
+    transform: translateY(-1px);
+    box-shadow: 2px 4px 0 var(--shadow);
+}
+
+.secondaryButton {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.secondaryButton:hover {
+    background: #e4e0d1;
+}
+
+.circuitCanvas {
+    position: relative;
+    min-height: 430px;
+    overflow: auto;
+    background-color: #f8f6ed;
+    background-image: linear-gradient(rgba(35, 42, 38, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(35, 42, 38, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 9px 9px;
+    box-shadow: 3px 4px 0 var(--shadow);
+}
+
+.emptyMessage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    pointer-events: none;
+}
+
+.emptyMessage h3 {
+    font-size: 13px;
+    font-width: 600;
+}
+
+.emptyMessage p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.circuitComponent {
+    font-family: inherit!important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 5px !important;
+    box-shadow: 2px 3px 0 var(--shadow);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.circuitComponent:hover {
+    border-color: var(--teal) !important;
+}
+
+.circuitComponent:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+.propertiesPanel {
+    background: var(--panel);
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 3px 4px 0 var(--shadow);
+}
+
+.propertiesPanel h2 {
+    font-size: 12px;
+}
+
+.propertiesPanel .sectionDescription {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.propertiesContent {
+    border-top: 1px solid #dedbcf;
+    padding-top: 14px;
+    min-height: 100px;
+}
+
+.propertiesContent h3 {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.helpText {
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.truthTableSection {
+    margin-top: 25px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 3px 4px 0 var(--shadow);
+}
+
+.sectionHeading h2 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sectionHeading p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.tableContainer {
+    overflow-x: auto;
+}
+
+.emptyTableMessage {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.tableContainer table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.tableContainer th {
+    background: #eae6d7;
+    text-align: left;
+    font-weight: 600;
+}
+
+.tableContainer th, .tableContainer td {
+    padding: 10px;
+    border-bottom: 1px solid #dedbcf;
+}
+
+footer {
+    padding: 15px;
+    text-align: center;
+    color: #898779;
+    font-size: 9px;
+}
+
+@media (max-width: 1050px) {
+    .workspace {
+        grid-template-columns: 185px minmax(0, 1fr);
+    }
+    .propertiesPanel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+    .toolbox {
+        min-height: auto;
+    }
+    .propertiesPanel {
+        grid-column: auto;
+    }
+    .headerActions {
+        gap: 7px;
+    }
+    .editorHeader {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .circuitCanvas {
+        min-height: 350px;
+    }
 }

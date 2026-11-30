@@ -32,7 +32,7 @@ function drawComponents() {
         componentCard.type = "button"
         componentCard.className = "circuitComponent"
         componentCard.dataset.id = component.id
-        componentCard.style.cssText = `position: absolute; left: ${component.x}px; top: ${component.y}px; min-width: 110px; min-height: 58px; padding: 10px; border: 1px solid #466071; border-radius: 9px; background: #29031d; color: #edf4f7; text-align: center;`
+        componentCard.style.cssText = `position: absolute; left: ${component.x}px; top: ${component.y}px; min-width: 110px; min-height: 58px; padding: 10px; background: #faf8ef; color: #202323; text-align: center;`
         const signalText = component.type === "INPUT" ? (component.value ? "Signal:1" : "Signal:0") : component.name
         componentCard.textContent = signalText
         if (component.id === selectedComponentId) {
