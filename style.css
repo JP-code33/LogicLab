@@ -1,275 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap')
+
+:root {
+    --background: #eeeadd;
+    --panel: #faf8ef;
+    --sidebar: #171a1b;
+    --sidebarHover: #252a2a;
+    --text: #202323;
+    --muted: #8e8b7e;
+    --teal: #13b9a5;
+    --tealDark: #078e80;
+    -shadow: #171a18;
+}
+
 *{
     box-sizing: border-box;
 }
 
-:root {
-    --pageBackground: #10171d;
-    --panelBackground: #18232c;
-    --canvasBackground: #101a22;
-    --borderColor: #2c3b47;
-    --mainText: #edf4f7;
-    --accentColor: #72e3b0;
-    --buttonText: #10251d;
-    --mutedText: #9aabb7;
-}
-
 body {
     margin: 0;
-    background: var(--mainText);
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
 }
 
 .topBar {
-    min-height: 86px;
-    padding: 16px 24px;
+    height: 58px;
+    padding: 0 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    border-bottom: 1px solid var(--borderColor);
-    background: var(--panelBackground);
+    background: var(--sidebar);
+    border-bottom: 1px solid #080909;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
 }
 
 .brandIcon {
-    width: 44px;
-    height: 44px;
+    width: 12px;
+    height: 12px;
     display: grid;
     place-items: center;
-    background: var(--accentColor);
-    color: var(--buttonText);
-    border-radius: 12px;
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.brand h1,
-.brand p,
-.editorHeader h2,
-.editorHeader p,
-.sectionHeading h2,
-.sectionHeading p {
-    margin: 0;
+    background: var(--teal);
+    color: transparent;
+    border-radius: 3px;
+    font-size: 0;
 }
 
 .brand h1 {
-    font-size: 22px;
-}
-
-.brand p,
-.editorHeader p,
-.sectionHeading p,
-.sectionDescription {
-    color: var(--mutedText);
+    margin: 0;
     font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .brand p {
-    margin-top: 4px;
+    display: none;
 }
 
 .headerActions {
     display: flex;
     align-items: center;
-    gap: 12px;
-    color: var(--accentColor);
-    font-size: 13px;
+    gap: 13px;
+    color: #aaa99d;
+    font-size: 10px;
 }
 
 .workspace {
+    min-height: calc(100vh - 58px);
+    padding: 22px;
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr) 230px;
-    gap: 16px;
-    padding: 20px;
+    grid-template-columns: 210px minmax(0, 1fr) 220px;
+    gap: 22px;
     align-items: start;
 }
 
-.toolbox,
-.propertiesPanel {
-    background: var(--panelBackground);
-    border: 1px solid var(--borderColor);
-    border-radius: 12px;
-    padding: 16px;
-}
-
-.toolbox h2,
-.propertiesPanel h2 {
-    font-size: 17px;
-    margin: 0;
-}
-
-.sectionDescription {
-    line-height: 1.6;
-    margin: 8px 0 20px;
-}
-
-.componentGroup {
-    border-top: 1px solid var(--borderColor);
-    padding: 16px 0;
-}
-
-.componentGroup h3 {
-    font-size: 12px;
-    color: var(--mutedText);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin: 0 0 12px;
-}
-
-.componentButton {
-    width: 100%;
-    text-align: left;
-    background: #202e38;
-    color: var(--mainText);
-    border: 1px solid #344550;
-    border-radius: 7px;
-    padding: 10px;
-    margin-bottom: 8px;
-    transition: border-color 0.15s, background 0.15s;
-}
-
-.componentButton:hover {
-    border-color: var(--accentColor);
-    background: #263a43;
-}
-
-.editorSection {
-    min-width: 0;
-}
-
-.editorHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.editorHeader h2,
-.sectionHeading h2 {
-    font-size: 19px;
-}
-
-.editorHeader p,
-.sectionHeading p {
-    margin-top: 6px;
-}
-
-.primaryButton, 
-.secondaryButton {
-    border-radius: 7px;
-    padding: 10px 13px;
-    font-weight: 600;
-    border: 1px solid transparent;
-}
-
-.primaryButton:hover {
-    background: #91edc4;
-}
-
-.secondaryButton {
-    background: #263640;
-    border-color: #3a4c57;
-    color: var(--mainText);
-}
-
-.circuitCanvas {
+.toolbox {
     position: relative;
-    min-height: 430px;
-    overflow: auto;
-    border: 1px solid var(--borderColor);
-    border-radius: 12px;
-    background-color: var(--canvasBackground);
-    background-image: linear-gradient(#263541 1px, transparent 1px), linear-gradient(90deg, #263541 1px, transparent 1px);
-    background-size: 24px 24px;
-}
-
-.emptyMessage {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    pointer-events: none;
-}
-
-.emptyMessage h3 {
-    margin-bottom: 0;
-}
-
-.emptyMessage p,
-.helpText, .emptyTableMessage {
-    color: var(--mutedText);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.truthTableSection {
-    margin-top: 22px;
-    padding: 18px;
-    border: 1px solid var(--borderColor);
-    border-radius: 12px;
-    background: var(--panelBackground);
-}
-
-.sectionHeading {
-    margin-bottom: 16px;
-}
-
-.tableContainer {
-    overflow-x: auto;
-}
-
-.propertiesContent {
-    min-height: 100px;
-}
-
-
-footer {
-    text-align: center;
-    padding: 18px;
-    border-top: 1px solid var(--borderColor);
-    color: var(--mutedText);
-    font-size: 12px;
-}
-
-@media (max-width: 1050) {
-    .workspace {
-        grid-template-columns: 190px minmax(0, 1fr);
-    }
-    .propertiesPanel {
-        grid-column: 1 / -1;
-    }
-}
-
-@media (max-width: 650px) {
-    .topBar,
-    .headerActions,
-    .editorHeader {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-    .workspace {
-        grid-template-columns: minmax(0, 1fr);
-        padding: 12px;
-    }
-    .propertiesPanel {
-        grid-column: auto;
-    }
-    .circuitCanvas {
-        min-height: 350px;
-    }
+    background: var(--sidebar);
+    color: #e8e6dc;
+    border: 1px solid #080909;
+    border-radius: 2px;
+    padding: 18px 13px;
+    min-height: 480px;
 }
