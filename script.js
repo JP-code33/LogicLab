@@ -26,7 +26,13 @@ function drawComponents() {
     circuitCanvas.querySelectorAll(".circuitComponent").forEach((item) => {
         item.remove()
     })
-    emptyMessage.hidden = components.length > 0
+    
+    if (components.length > 0) {
+        emptyMessage.style.display = "none"
+    } else {
+        emptyMessage.style.display = "flex"
+    }
+
     components.forEach((component) => {
         const componentCard = document.createElement("button")
         componentCard.type = "button"
