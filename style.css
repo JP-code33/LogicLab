@@ -429,5 +429,5 @@ footer {
 
 .componentPin:hover {
     background: #42d0bc;
-    transform: ;
+    transform: translateY(-50%) scale(1.3);
 }
