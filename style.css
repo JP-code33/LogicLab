@@ -377,3 +377,13 @@ footer {
         min-height: 350px;
     }
 }
+
+.circuitComponent {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.circuitComponent:active {
+    cursor: grabbing;
+}

@@ -35,6 +35,22 @@ function drawComponents() {
         componentCard.style.cssText = `position: absolute; left: ${component.x}px; top: ${component.y}px; min-width: 110px; min-height: 58px; padding: 10px; background: #faf8ef; color: #202323; text-align: center;`
         const signalText = component.type === "INPUT" ? (component.value ? "Signal:1" : "Signal:0") : component.name
         componentCard.textContent = signalText
+
+        componentCard.addEventListener("pointerdown", (event) => {
+            if(event.button !== 0) return
+            draggedComponent = component
+            draggedCard = componentCard
+            hasMoved = false
+            selectedComponentId = component.id
+            const canvasRect = circuitCanvas.getBoundingClientRect()
+            dragOffsetX = event.clientX - canvasRect.left + circuitCanvas.scrollLeft - component.x
+            dragOffsetY = event.clientY - canvasRect.top + circuitCanvas.scrollTop - component.y
+            componentCard.style.borderColor = "#13b9a5"
+            componentCard.style.cursor = "#grabbing"
+            componentCard.style.zIndex = "10"
+            componentCard.setPointerCapture(event.pointerId)
+        })
+        
         if (component.id === selectedComponentId) {
             componentCard.style.borderColor = "#72e3b0"
         }
@@ -103,3 +119,38 @@ document.getElementById("clearButton").addEventListener("click", () => {
 })
 drawComponents();
 
+let draggedComponent = null
+let draggedCard = null;
+let dragOffsetX = 0;
+let dragOffsetY = 0
+let hasMoved = false
+
+document.addEventListener("pointermove", (event) => {
+    if(!draggedComponent || !draggedCard) return;
+    const canvasRect = circuitCanvas.getBoundingClientRect()
+    const newX = event.clientX - canvasRect.left + circuitCanvas.scrollLeft - dragOffsetX
+    const newY = event.clientY - canvasRect.top + circuitCanvas.scrollTop - dragOffsetY
+    if(Math.abs(newX - draggedComponent.x) > 2 || Math.abs(newY - draggedComponent.y) > 2) {
+        hasMoved = true
+    }
+
+    if(!hasMoved) return
+    draggedComponent.x = Math.max(0, newX)
+    draggedComponent.y = Math.max(0, newY)
+
+    draggedCard.style.left = draggedComponent.x + "px"
+    draggedCard.style.top = draggedComponent.y + "px"
+})
+
+document.addEventListener("pointerup", () => {
+    if(!draggedComponent) return
+    const componentId = draggedComponent.id
+    const wasMoved = hasMoved
+    draggedCard = null
+    draggedComponent = null
+    hasMoved = false
+    if(wasMoved) {
+        selectComponent(componentId)
+        simulationStatus.textContent = "Component Moved"
+    }
+})
