@@ -189,6 +189,20 @@ document.addEventListener("pointerup", () => {
     }
 })
 
+function handlePinClick (event) {
+    event.stopPropagation()
+    const pin = event.currentTarget
+    const componentId = Number(pin.dataset.componentId)
+    const pinType = pin.dataset.pinType
+
+    if(pinType === "output") {
+        selectedOutputPin = componentId
+        simulationStatus.textContent = `Output selected. Choose an input pin`
+        drawWires()
+        return
+    }
+}
+
 
 
 
