@@ -413,6 +413,7 @@ footer {
     border-radius: 50%;
     cursor: crosshair;
     z-index: 3;
+    transition: background 0.15s ease;
 }
 
 .inputPin {

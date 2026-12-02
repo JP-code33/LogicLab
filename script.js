@@ -5,6 +5,10 @@ const simulationStatus = document.getElementById("simulationStatus")
 const components = []
 let selectedComponentId = null
 let nextComponentId = 1
+const wireLayer = document.getElementById("wireLayer")
+const connections = []
+let selectedOutputPin = null
+
 
 const gateNames = {INPUT: "Input Switch", OUTPUT: "Output LED", AND: "AND gate", OR: "OR gate", NOT: "NOT gate", XOR: "XOR gate", NAND: "NAND gate", NOR: "NOR gate"}
 document.querySelectorAll(".componentButton").forEach((button) => {
@@ -44,23 +48,26 @@ function drawComponents() {
         componentCard.textContent = signalText
         componentCard.appendChild(componentLabel)
 
-        if(["OUTPUT", "AND", "OR", "XOR", "NAND", "NOR", "NOT"].includes(component.type)) {
-            const inputPinCount = component.type === "NOT" || component.type === "OUTPUT" ? 1 : 2
+        const needsInputPins = ["OUTPUT", "AND", "OR", "XOR", "NAND", "NOR", "NOT"]
+        if(needsInputPins.includes(component.type)) {
+            const inputPinCount = component.type === "NOT" || component.type === "OUTPUT" ? 1:2
             for(let i = 0; i < inputPinCount; i++) {
                 const inputPin = document.createElement("span")
                 inputPin.className = "componentPin inputPin"
                 inputPin.dataset.componentId = component.id
-                inputPin.dataset.pintType = "input"
+                inputPin.dataset.pinType = "input"
                 inputPin.dataset.pinNumber = i
+                inputPin.style.top = inputPinCount === 1 ? "50%" : `${35 + i * 30}%`
+                componentCard.appendChild(inputPin)
             }
         }
 
-        if (component.type !== "OUTPUT") {
+        if(component.type !== "OUTPUT") {
             const outputPin = document.createElement("span")
             outputPin.className = "componentPin outputPin"
             outputPin.dataset.componentId = component.id
-            outputPin.dataset.pintType = "output"
-            componentCard.appendChild(outputPin) 
+            outputPin.dataset.pinType = "output"
+            componentCard.appendChild(outputPin)
         }
 
         componentCard.addEventListener("pointerdown", (event) => {
@@ -73,7 +80,7 @@ function drawComponents() {
             dragOffsetX = event.clientX - canvasRect.left + circuitCanvas.scrollLeft - component.x
             dragOffsetY = event.clientY - canvasRect.top + circuitCanvas.scrollTop - component.y
             componentCard.style.borderColor = "#13b9a5"
-            componentCard.style.cursor = "#grabbing"
+            componentCard.style.cursor = "grabbing"
             componentCard.style.zIndex = "10"
             componentCard.setPointerCapture(event.pointerId)
         })
@@ -182,9 +189,6 @@ document.addEventListener("pointerup", () => {
     }
 })
 
-const wireLayer = document.getElementById("wireLayer")
-const connections = []
-let selectedOutputPin = null
 
 
 
