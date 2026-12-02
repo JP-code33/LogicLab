@@ -40,7 +40,28 @@ function drawComponents() {
         componentCard.dataset.id = component.id
         componentCard.style.cssText = `position: absolute; left: ${component.x}px; top: ${component.y}px; min-width: 110px; min-height: 58px; padding: 10px; background: #faf8ef; color: #202323; text-align: center;`
         const signalText = component.type === "INPUT" ? (component.value ? "Signal:1" : "Signal:0") : component.name
+        const componentLabel = document.createElement("span")
         componentCard.textContent = signalText
+        componentCard.appendChild(componentLabel)
+
+        if(["OUTPUT", "AND", "OR", "XOR", "NAND", "NOR", "NOT"].includes(component.type)) {
+            const inputPinCount = component.type === "NOT" || component.type === "OUTPUT" ? 1 : 2
+            for(let i = 0; i < inputPinCount; i++) {
+                const inputPin = document.createElement("span")
+                inputPin.className = "componentPin inputPin"
+                inputPin.dataset.componentId = component.id
+                inputPin.dataset.pintType = "input"
+                inputPin.dataset.pinNumber = i
+            }
+        }
+
+        if (component.type !== "OUTPUT") {
+            const outputPin = document.createElement("span")
+            outputPin.className = "componentPin outputPin"
+            outputPin.dataset.componentId = component.id
+            outputPin.dataset.pintType = "output"
+            componentCard.appendChild(outputPin) 
+        }
 
         componentCard.addEventListener("pointerdown", (event) => {
             if(event.button !== 0) return
@@ -160,3 +181,10 @@ document.addEventListener("pointerup", () => {
         simulationStatus.textContent = "Component Moved"
     }
 })
+
+const wireLayer = document.getElementById("wireLayer")
+const connections = []
+let selectedOutputPin = null
+
+
+
